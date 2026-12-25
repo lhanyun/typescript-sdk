@@ -37,7 +37,7 @@ export interface SubscribeOptions {
      * by a `terminated` body the loop carries on from or a grant that ended
      * before the next refresh went out), or a webhook loop 1 000 events behind
      * dropped its oldest queued events while an identical subscription kept up.
-     * An error it throws goes to the client's `onerror`, and delivery goes on.
+     * A thrown error or a rejected promise goes to the client's `onerror`. Delivery does not wait for the callback.
      */
     onGap?: (cursor: string | null) => void;
 }

@@ -127,7 +127,8 @@ function messageOf(error: unknown): string {
 // Reports a possible gap at `cursor` through onGap; a throwing onGap goes to the client's onerror, and delivery goes on.
 export function reportGap(subscription: SubscribeOptions, connection: EventsConnection, cursor: string | null): void {
     try {
-        subscription.onGap?.(cursor);
+        // A void-typed callback may still return a promise. Report its rejection without delaying delivery.
+        void Promise.resolve(subscription.onGap?.(cursor)).catch(error => connection.report(error));
     } catch (error) {
         connection.report(error);
     }
